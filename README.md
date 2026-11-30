@@ -121,7 +121,7 @@ When a user opens your dApp inside Kasanova's built-in browser, the app injects 
 │  │   ↓                                     │  │
 │  │   User swipes to confirm                │  │
 │  │   ↓                                     │  │
-│  │   Transaction signed & broadcast        │  │
+│  │   Wallet returns the result             │  │
 │  └─────────────────────────────────────────┘  │
 └───────────────────────────────────────────────┘
 ```
@@ -435,11 +435,20 @@ window.location.href = 'kasanova://open-dapp?url=http://localhost:4200';
 
 Kasanova's dApp browser has a discovery screen with curated dApps. To get your dApp listed:
 
-1. Make sure your dApp works with `window.kasware` (this guide)
-2. Your site must be served over HTTPS
-3. Contact the Kasanova team to submit your dApp for listing:
-   - [Discord](https://discord.gg/23K5zZ2rbZ)
-   - [Telegram](https://t.me/KasanovaWallet)
+1. Integrate the supported `window.kasware` methods using this guide and test your
+   connection and signing flows inside Kasanova. The SDK is optional if your site
+   already implements those methods; read-only projects do not need wallet access.
+2. Serve the site over public HTTPS. Use your mainnet URL in the listing and a
+   separate `dev_url` for a TN10 deployment. Ask maintainers to enable the DEV
+   origin before testing; installing the SDK does not grant provider access.
+3. Follow the [public submission guide](https://github.com/kasanova-io/kasanova-ecosystem-dapps#add-your-dapp):
+   fork the registry, add your JSON listing, generate the catalog and open a PR
+   targeting `dev`. Include wallet-connection/signing test steps and results.
+
+Browse the [live directory](https://kasanova.app/dapps) and the
+[integration checklist](https://github.com/kasanova-io/kasanova-ecosystem-dapps#test-before-publishing).
+For integration help, use [SDK issues](https://github.com/kasanova-io/dapp-sdk/issues),
+[Discord](https://discord.gg/23K5zZ2rbZ) or [Telegram](https://t.me/KasanovaWallet).
 
 Listed dApps appear in the discovery grid with:
 - Icon, name, and description
@@ -468,7 +477,7 @@ const kas = sompi / 100_000_000;
 
 ## Security Notes
 
-- **Private keys never leave the device.** All signing happens inside Kasanova's secure enclave.
+- **The provider API does not expose private keys to your site.** Kasanova handles key custody and signing.
 - **Every sensitive operation requires user confirmation.** Your dApp cannot silently send transactions or sign messages.
 - **Origin-based permissions.** Users grant access per-origin and can revoke at any time from Settings.
 - **HTTPS required.** Kasanova rejects HTTP URLs (except `localhost` during development).
@@ -477,11 +486,12 @@ const kas = sompi / 100_000_000;
 
 Kasanova implements the same `window.kasware` API as the KasWare browser extension. This means:
 
-- **Any dApp built for KasWare works in Kasanova** without code changes
-- **Any dApp built for Kasanova works in KasWare** without code changes
-- The API surface, method signatures, and return types are identical
+- Existing KasWare integrations can reuse the supported Kaspa L1 methods.
+- Check the API reference for unsupported methods and detect optional capabilities
+  before using them. Kasanova-specific methods such as `signPskt` require Kasanova.
 
-The only difference is the transport: KasWare uses browser extension messaging, while Kasanova uses an in-app WebView bridge. This is transparent to your dApp code.
+KasWare uses browser extension messaging; Kasanova uses an in-app WebView bridge.
+Handle approval rejection, missing providers and unsupported methods in your UI.
 
 ## License
 
