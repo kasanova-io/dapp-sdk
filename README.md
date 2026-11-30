@@ -446,7 +446,7 @@ Kasanova's dApp browser has a discovery screen with curated dApps. To get your d
    targeting `dev`. Include wallet-connection/signing test steps and results.
 
 Browse the [live directory](https://kasanova.app/dapps) and the
-[integration checklist](https://github.com/kasanova-io/kasanova-ecosystem-dapps#test-before-submitting).
+[integration checklist](https://github.com/kasanova-io/kasanova-ecosystem-dapps#test-before-publishing).
 For integration help, use [SDK issues](https://github.com/kasanova-io/dapp-sdk/issues),
 [Discord](https://discord.gg/23K5zZ2rbZ) or [Telegram](https://t.me/KasanovaWallet).
 
